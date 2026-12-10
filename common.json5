@@ -13,9 +13,10 @@
   osvVulnerabilityAlerts: true,
   vulnerabilityAlerts: {
     enabled: true,
-    groupName: "Security Updates {{manager}}",
-    groupSlug: "security-{{manager}}",
     rangeStrategy: "bump",
+    // one PR per dep so the labels match it. the approve-security-patches workflow approves patch high/critical ones
+    automerge: true,
+    addLabels: ["severity:{{vulnerabilitySeverity}}", "update:{{updateType}}"],
   },
   "pre-commit": {
     enabled: true,
